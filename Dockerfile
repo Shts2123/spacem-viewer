@@ -6,11 +6,10 @@ RUN apt-get update && apt-get install -y libtiff-dev \
 
 ADD etc/ /etc/shiny-server/
 COPY ./packages.R packages.R
-
-COPY global.R /srv/shiny-server/
-COPY server.R /srv/shiny-server/
-COPY ui.r /srv/shiny-server/
+ADD app/ /srv/shiny-server/
 
 
 RUN Rscript packages.R
+
+RUN sed -i '2ienv | grep AWS > /home/shiny/.Renviron && chown shiny.shiny /home/shiny/.Renviron\n' /usr/bin/shiny-server.sh
 
