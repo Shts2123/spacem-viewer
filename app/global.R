@@ -30,9 +30,7 @@ require(shinycustomloader)
 require(aws.s3)
 #require(minio.s3)
 
-s3load("LUCA_small.rds", bucket = "triana-shiny/SpaceM",base_url="s3.embl.de",key="triana-shiny",secret= "ammdD0s8b61RHUnTOtzC8u8uc2GfOKAI",use_https=TRUE,region = "", check_region = F, verbose = T)
-s3load("Manuscript_small.rds", bucket = "triana-shiny/SpaceM",base_url="s3.embl.de",key="triana-shiny",secret= "ammdD0s8b61RHUnTOtzC8u8uc2GfOKAI",use_https=TRUE,region = "", check_region = F, verbose = T)
-s3load("Simon_small.rds", bucket = "triana-shiny/SpaceM",base_url="s3.embl.de",key="triana-shiny",secret= "ammdD0s8b61RHUnTOtzC8u8uc2GfOKAI",use_https=TRUE,region = "", check_region = F, verbose = T)
+s3load("LUCA.rda", bucket = "triana-shiny/SpaceM",base_url="s3.embl.de",key="triana-shiny",secret= "ammdD0s8b61RHUnTOtzC8u8uc2GfOKAI",use_https=TRUE,region = "", check_region = F, verbose = T)
 
 
 #saveRDS(Luca_small,"Data/LUCA_small.rds")
