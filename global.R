@@ -39,11 +39,11 @@ require(aws.s3)
 #get_bucket(bucket = 'triana-shiny',base_url="s3.embl.de",key="triana-shiny",secret= "ammdD0s8b61RHUnTOtzC8u8uc2GfOKAI",use_https=F,region = "", check_region = F, verbose = T)
 
 
-s3load("BM_123.rda", bucket = "triana-shiny",base_url="s3.embl.de",key="triana-shiny",secret= "ammdD0s8b61RHUnTOtzC8u8uc2GfOKAI",use_https=F,region = "", check_region = F, verbose = T)
-s3load("BM1.rda", bucket = "triana-shiny",base_url="s3.embl.de",key="triana-shiny",secret= "ammdD0s8b61RHUnTOtzC8u8uc2GfOKAI",use_https=F,region = "", check_region = F, verbose = T)
-s3load("LUCA_small.rds", bucket = "triana-shiny",base_url="s3.embl.de",key="triana-shiny",secret= "ammdD0s8b61RHUnTOtzC8u8uc2GfOKAI",use_https=F,region = "", check_region = F, verbose = T)
-s3load("Manuscript_small.rds", bucket = "triana-shiny",base_url="s3.embl.de",key="triana-shiny",secret= "ammdD0s8b61RHUnTOtzC8u8uc2GfOKAI",use_https=F,region = "", check_region = F, verbose = T)
-s3load("Simon_small.rds", bucket = "triana-shiny",base_url="s3.embl.de",key="triana-shiny",secret= "ammdD0s8b61RHUnTOtzC8u8uc2GfOKAI",use_https=F,region = "", check_region = F, verbose = T)
+s3load("BM_123.rda", bucket = "triana-shiny/SpaceM",base_url="s3.embl.de",key="triana-shiny",secret= "ammdD0s8b61RHUnTOtzC8u8uc2GfOKAI",use_https=F,region = "", check_region = F, verbose = T)
+s3load("BM1.rda", bucket = "triana-shiny/SpaceM",base_url="s3.embl.de",key="triana-shiny",secret= "ammdD0s8b61RHUnTOtzC8u8uc2GfOKAI",use_https=F,region = "", check_region = F, verbose = T)
+s3load("LUCA_small.rds", bucket = "triana-shiny/SpaceM",base_url="s3.embl.de",key="triana-shiny",secret= "ammdD0s8b61RHUnTOtzC8u8uc2GfOKAI",use_https=F,region = "", check_region = F, verbose = T)
+s3load("Manuscript_small.rds", bucket = "triana-shiny/SpaceM",base_url="s3.embl.de",key="triana-shiny",secret= "ammdD0s8b61RHUnTOtzC8u8uc2GfOKAI",use_https=F,region = "", check_region = F, verbose = T)
+s3load("Simon_small.rds", bucket = "triana-shiny/SpaceM",base_url="s3.embl.de",key="triana-shiny",secret= "ammdD0s8b61RHUnTOtzC8u8uc2GfOKAI",use_https=F,region = "", check_region = F, verbose = T)
 
 
 #load("Data/BM1.rda")
