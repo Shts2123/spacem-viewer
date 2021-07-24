@@ -29,7 +29,6 @@ require(plotly)
 require(shinycustomloader)
 require(aws.s3)
 require(future)
-require(shinyBS)
 #require(minio.s3)
 
 plan("multiprocess", workers = 4)

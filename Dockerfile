@@ -10,5 +10,4 @@ ADD app/ /srv/shiny-server/
 
 RUN Rscript packages.R
 
-RUN sed -i '2ienv | grep AWS > /home/shiny/.Renviron && chown shiny.shiny /home/shiny/.Renviron\n' /usr/bin/shiny-server.sh
 
