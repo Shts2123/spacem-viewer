@@ -18,7 +18,7 @@ shinyUI(fluidPage(
   tags$p(tags$strong("Contact:"), tags$a("Sergio Triana,", href = "mailto:triana@embl.de"), 
          " at EMBL Heidelberg"),
   tags$p("Please use Google Chrome when running the app and wait a couple of minutes while the data loads, in the meantime you can check the following tutorial", 
-         tags$a("video.", href="https://vimeo.com/559920776", target="_blank")),
+         tags$a("video.", href="https://vimeo.com/578681345", target="_blank")),
   fluidRow(
     column(5,uiOutput('Select_Experiment'),
            ),
