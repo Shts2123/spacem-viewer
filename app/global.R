@@ -28,18 +28,21 @@ require(dplyr)
 require(plotly)
 require(shinycustomloader)
 require(aws.s3)
+require(future)
+require(shinyBS)
 #require(minio.s3)
 
-s3load("Luca.rda", bucket = "triana-shiny/SpaceM",base_url="s3.embl.de",key="triana-shiny",secret= "ammdD0s8b61RHUnTOtzC8u8uc2GfOKAI",use_https=TRUE,region = "", check_region = F, verbose = T)
+plan("multiprocess", workers = 4)
+options(shiny.maxRequestSize = 3000*1024^2)
+#require(minio.s3)
 
 
-#saveRDS(Luca_small,"Data/LUCA_small.rds")
+load("Data/Manuscript.rda")
+is.integer0 <- function(x)
+{
+  is.integer(x) && length(x) == 0L
+}
 
-#Simon_small<-NormalizeData(Simon_small)
-#Simon_small$Condition<-ifelse(Simon_small$ds %in% c("M0_2_low","M0_1_low"),"M0",
-#       ifelse(Simon_small$ds %in% c("M1_2_low","M1_1_low"),"M1","M2"))
-#Simon_small$Condition<-Simon_small$ds
-#saveRDS(Simon_small,"Data/Simon_small.rds")
 
 g_legend <- function(a.gplot){ 
   tmp <- ggplot_gtable(ggplot_build(a.gplot)) 
@@ -126,3 +129,31 @@ g_legend <- function(a.gplot){
 # Idents(BM123)<-BM123@meta.data$Prediction_All
 # DimPlot(BM123, reduction = "MOFAUMAP",label = T)+NoLegend()
 # save.image('Data/BM_123.rda')
+
+# s3load("Luca.rda", bucket = "triana-shiny/SpaceM",base_url="s3.embl.de",key="triana-shiny",secret= "ammdD0s8b61RHUnTOtzC8u8uc2GfOKAI",use_https=TRUE,region = "", check_region = F, verbose = T)
+# 
+# Manuscript_small@reductions$umap<-Manuscript_small@reductions$UMAP.INTEGRATED
+# Manuscript_small
+# Manuscript<-DietSeurat(
+#   Manuscript_small,
+#   counts = F,
+#   data = TRUE,
+#   scale.data = FALSE,
+#   features = NULL,
+#   assays = "RNA",
+#   dimreducs = "umap",
+#   graphs = NULL
+# )
+# 
+# BM_All<-Manuscript
+# rm(Healthy)
+# BM_All2<-BM_All
+# rm(BM_All)
+# Manuscript$Batch<-Manuscript$ds
+# save(Manuscript,file = 'Data/Manuscript.rda')
+
+#Miniexample
+# Manuscript$UMAPx<-Manuscript@reductions$umap@cell.embeddings[,1]
+# Manuscript$UMAPy<-Manuscript@reductions$umap@cell.embeddings[,2]
+# write.csv(Manuscript@meta.data[1:100,],file = "metadata_example.csv")
+# write.csv(Manuscript@assays$RNA[,1:100],file = "matrix_example.csv")
